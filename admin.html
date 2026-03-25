@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body style="padding-top: 100px;">
+    <script src="script.js"></script>
+    <script>App.checkAuth();</script>
+
+    <div class="container" style="max-width: 500px;">
+        <div style="background: var(--card-bg); padding: 40px; border-radius: 24px; border: 1px solid var(--border);">
+            <h2 style="margin-bottom: 30px;">Yangi Mashina</h2>
+            <input type="text" id="m" placeholder="Model" style="width:100%; padding:15px; margin-bottom:15px; border-radius:10px; background:#111; border:1px solid #333; color:white;">
+            <input type="number" id="p" placeholder="Narxi ($)" style="width:100%; padding:15px; margin-bottom:15px; border-radius:10px; background:#111; border:1px solid #333; color:white;">
+            <input type="text" id="i" placeholder="Rasm URL" style="width:100%; padding:15px; margin-bottom:15px; border-radius:10px; background:#111; border:1px solid #333; color:white;">
+            <input type="text" id="t" placeholder="Tel raqam" style="width:100%; padding:15px; margin-bottom:15px; border-radius:10px; background:#111; border:1px solid #333; color:white;">
+            <textarea id="d" placeholder="Tavsif" style="width:100%; padding:15px; margin-bottom:15px; border-radius:10px; background:#111; border:1px solid #333; color:white; height: 100px;"></textarea>
+            
+            <button onclick="save()" style="width:100%; padding:15px; background:var(--primary); border:none; color:white; border-radius:12px; font-weight:700; cursor:pointer;">SAQLASH</button>
+        </div>
+    </div>
+
+    <script>
+        function save() {
+            const car = {
+                model: document.getElementById('m').value,
+                price: document.getElementById('p').value,
+                img: document.getElementById('i').value,
+                phone: document.getElementById('t').value,
+                desc: document.getElementById('d').value
+            };
+            if(Object.values(car).every(x => x)) App.add(car);
+            else alert("To'ldiring!");
+        }
+    </script>
+</body>
+</html>
